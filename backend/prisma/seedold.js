@@ -8,7 +8,6 @@ const seedData = {
   users: [
     {
       email: "andrew@sample.com",
-      username: "andypandy",
       displayName: "andypandalicious",
       avatar: null,
       passwordHash:
@@ -16,7 +15,6 @@ const seedData = {
     },
     {
       email: "yosh@sample.com",
-      username: "yosh",
       displayName: "yoshy",
       avatar: null,
       passwordHash:
@@ -24,7 +22,6 @@ const seedData = {
     },
     {
       email: "natalia@sample.com",
-      username: "nattalia",
       displayName: "nattypoo",
       avatar: null,
       passwordHash:
@@ -32,7 +29,6 @@ const seedData = {
     },
     {
       email: "cherish@sample.com",
-      username: "cherish",
       displayName: "cherrypoo",
       avatar: null,
       passwordHash:
@@ -66,14 +62,8 @@ async function main() {
 
     for (const user of seedData.users) {
       await client.query(
-        'INSERT INTO "User" (email, username, "displayName", "passwordHash", avatar) VALUES ($1, $2, $3, $4, $5) RETURNING id',
-        [
-          user.email,
-          user.username,
-          user.displayName,
-          user.passwordHash,
-          user.avatar,
-        ],
+        'INSERT INTO "User" (email, "displayName", "passwordHash", avatar) VALUES ($1, $2, $3, $4, $5) RETURNING id',
+        [user.email, user.displayName, user.passwordHash, user.avatar],
       );
     }
     const conversation = await prisma.conversation.create({

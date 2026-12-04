@@ -2,14 +2,13 @@ import { prisma } from "../../lib/prisma.js";
 
 console.log("router called");
 
-async function createUser({ username, displayName, email, passwordHash }) {
+async function createUser({ displayName, email, passwordHash }) {
   console.log("add logic to put new user in database");
-  console.log(username, displayName, email);
+  console.log(displayName, email);
 
   try {
     return await prisma.user.create({
       data: {
-        username,
         displayName,
         email,
         passwordHash,
@@ -30,17 +29,17 @@ async function createUser({ username, displayName, email, passwordHash }) {
   }
 }
 
-async function findUser(username) {
+async function findUser(email) {
   return await prisma.user.findUnique({
-    where: { username },
-    select: { id: true, username: true, passwordHash: true },
+    where: { email },
+    select: { id: true, email: true, passwordHash: true },
   });
 }
 
 async function findUserById(id) {
   return await prisma.user.findUnique({
     where: { id },
-    select: { id: true, username: true },
+    select: { id: true, displayName: true },
   });
 }
 

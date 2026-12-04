@@ -9,11 +9,11 @@ import authRepository from "../repositories/authRepository.js";
 import bcrypt from "bcryptjs";
 
 passport.use(
-  new LocalStrategy(async (username, password, done) => {
+  new LocalStrategy(async (email, password, done) => {
     try {
-      console.log(username, password);
+      console.log(email, password);
 
-      const user = await authRepository.findUser(username);
+      const user = await authRepository.findUser(email);
       console.log(user.passwordHash, password);
 
       console.log("user from database, ", user);

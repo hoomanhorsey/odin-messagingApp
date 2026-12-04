@@ -2,41 +2,46 @@ SIGNUPS
 
 curl -X POST http://localhost:3000/api/auth/signup \
   -H "Content-Type: application/json" \
-  -d '{"username":"andrew","displayName":"Andrew","email":"andrew@example.com","passwordHash":"testpass123"}'
+  -d '{"displayName":"Andrew","email":"andrew@example.com","password":"testpass123"}'
 
 
   curl -X POST http://localhost:3000/api/auth/signup \
   -H "Content-Type: application/json" \
-  -d '{"username":"Bogdan","displayName":"Boggers","email":"bogdan@example.com","passwordHash":"testpass123"}'
+  -d '{"displayName":"Boggers","email":"bogdan@example.com","password":"testpass123"}'
 
 curl -X POST http://localhost:3000/api/auth/signup \
   -H "Content-Type: application/json" \
-  -d '{"username":"Technoman","displayName":"TskTskers","email":"technoman@example.com","passwordHash":"testpass123"}'
+  -d '{"displayName":"TskTskers","email":"technoman@example.com","password":"testpass123"}'
 
 curl -X POST http://localhost:3000/api/auth/signup \
   -H "Content-Type: application/json" \
-  -d '{"username":"slushy","displayName":"slushypoo","email":"slush@example.com","passwordHash":"testpass123"}'
+  -d '{"displayName":"slushypoo","email":"slush@example.com","password":"testpass123"}'
 
+curl -X POST http://localhost:3000/api/auth/signup \
+  -H "Content-Type: application/json" \
+  -d '{"displayName":"newboy","email":"newboi@example.com","password":"testpass123"}'
+
+  
 LOGINS
 
 
 
 curl -X POST http://localhost:3000/api/auth/login \
 -H "Content-Type: application/json" \
--d '{"username":"Technoman","password":"testpass123"}'
+-d '{"password":"testpass123"}'
 
 - login showing a cookie
 
 curl -i -X POST http://localhost:3000/api/auth/login \
 -H "Content-Type: application/json" \
--d '{"username":"Technoman","password":"testpass123"}'
+-d '{"password":"testpass123"}'
 
 //WRONG PASSWORD
 curl -i -X POST http://localhost:3000/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"username":"slushy","password":"wrongpassword"}'
+  -d '{"password":"wrongpassword"}'
 
 // CORRECT PASSWORD
 curl -i -X POST http://localhost:3000/api/auth/login \
 -H "Content-Type: application/json" \
--d '{"username":"slushy","password":"testpass123"}'
+-d '{"password":"$2b$10$SjognjMZ2lAS9e0Xe.nFf.C9s2BHnmbeikY7xnNLlLhxdD25RXHWu"}'

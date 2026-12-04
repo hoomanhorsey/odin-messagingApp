@@ -5,7 +5,6 @@ CREATE TYPE "ConversationType" AS ENUM ('DIRECT', 'GROUP');
 CREATE TABLE "User" (
     "id" SERIAL NOT NULL,
     "email" TEXT NOT NULL,
-    "username" TEXT NOT NULL,
     "displayName" TEXT NOT NULL,
     "passwordHash" TEXT NOT NULL,
     "avatar" TEXT,

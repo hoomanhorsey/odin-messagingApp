@@ -5,12 +5,11 @@ function Signup() {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const email = formData.get("email");
-    const username = formData.get("username");
     const displayName = formData.get("displayName");
     const password = formData.get("password");
     const passwordCheck = formData.get("passwordCheck");
 
-    console.log(email, username, displayName, password, passwordCheck);
+    console.log(email, displayName, password, passwordCheck);
 
     const response = await fetch("http://localhost:3000/api/auth/signup", {
       method: "POST",
@@ -19,7 +18,6 @@ function Signup() {
       },
       body: JSON.stringify({
         email: email,
-        username: username,
         displayName: displayName,
         password: password,
       }),
@@ -41,10 +39,6 @@ function Signup() {
             type="email"
             placeholder="email"
           ></input>
-          <div className="div">
-            {" "}
-            <input id="username" name="username" placeholder="username"></input>
-          </div>
         </div>
         <div className="div">
           {" "}

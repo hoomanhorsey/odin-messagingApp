@@ -4,19 +4,20 @@ import authService from "../services/authService.js";
 console.log("controller called");
 
 async function signup(req, res) {
-  const { username, displayName, email, password } = req.body;
+  const { displayName, email, password } = req.body;
   console.log("hello signup");
 
   try {
     const passwordHash = await bcrypt.hash(password, 10);
     await authService.createUser({
-      username,
       displayName,
       email,
       passwordHash,
     });
 
-    res.status(201).json({ message: "Signup received", username: username });
+    res
+      .status(201)
+      .json({ message: "Signup received", displayName: displayName });
   } catch (error) {
     if (error.statusCode) {
       console.log(error.statusCode);

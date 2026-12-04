@@ -13,10 +13,10 @@ console.log("authrouter called");
 //   res.send("Auth router is working!");
 // });
 
-// A new user sends their username, displayname, email and password. authController.signup creates the account.
+// A new user sends their displayname, email and password. authController.signup creates the account.
 authRouter.post("/signup", authController.signup);
 
-// User sends their username and password. authController.login checks them and starts a session.
+// User sends their email and password. authController.login checks them and starts a session.
 // authRouter.post("/login", authController.login);
 
 authRouter.post(

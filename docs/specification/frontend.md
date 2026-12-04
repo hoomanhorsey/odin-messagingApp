@@ -26,7 +26,6 @@
 
 State Variables
 
-- username
 - displayname
 - password
 - avatar
@@ -40,7 +39,7 @@ API Calls
 HTML
 
 - Form setting out:
-  - username
+  - email
   - displayname
   - password
   - submit button
@@ -50,7 +49,7 @@ HTML
 
 State Variables
 
-- username
+- email
 - password
 
 API Calls
@@ -62,7 +61,7 @@ API Calls
 HTML
 
 - Form setting out:
-  - username
+  - email
   - password
 
 ## Profile Component
@@ -82,7 +81,7 @@ API Calls
 HTML
 
 - display user's
-  - username
+  - email
   - displayname (edit option)
   - avatar (edit option)
 - edit password modal

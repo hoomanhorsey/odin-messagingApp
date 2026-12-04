@@ -4,14 +4,14 @@
 
 create user profile with:
 
-- username
+- email
 - password
 - displayname
 - avatar (upload image)
 
 **/login**
 
-- login via username and password
+- login via email and password
 - create user session until the earlier of logging out or 2 hours since last activity (server request), user redirected to login
 
 **/profile**
