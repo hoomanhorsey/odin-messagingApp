@@ -15,9 +15,9 @@ PUT /api/users/me/password - edit password
 
 **_Conversations_**
 
-GET /api/chats - get sidebar list of user's conversations
+GET /api/conversations - get sidebar list of user's conversations
 
-POST /api/chats - start new chat with a user (other user's ID goes in request body)
+POST /api/conversations - start new chat with a user (other user's ID goes in request body)
 
 **_Messages_**
 

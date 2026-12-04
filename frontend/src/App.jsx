@@ -7,7 +7,7 @@ import "./App.css";
 import Signup from "./components/Signup.jsx";
 import Login from "./components/Login.jsx";
 import Profile from "./components/Profile.jsx";
-import Chats from "./components/Chats.jsx";
+import Conversations from "./components/Conversations.jsx";
 
 function App() {
   // const [count, setCount] = useState(0)
@@ -18,7 +18,7 @@ function App() {
       <Signup />
       <Login />
       <Profile />
-      <Chats />
+      <Conversations />
     </>
 
     // <>
