@@ -1,7 +1,11 @@
 // Profile.jsx
 
 function Profile() {
-  return <div>"This is the Profile component"</div>;
+  return (
+    <div className="fade-in">
+      <div>"This is the Profile component"</div>
+    </div>
+  );
 }
 
 export default Profile;

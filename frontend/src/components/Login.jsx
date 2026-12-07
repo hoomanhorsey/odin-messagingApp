@@ -1,6 +1,6 @@
 // Login component
 
-function Login() {
+function Login({ setAuthView, setAuthStatus }) {
   const loginUser = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -17,13 +17,13 @@ function Login() {
         password: password,
       }),
     });
-
+    setAuthStatus("loggedIn");
     console.log("Response status:", response.status);
     console.log("Response body:", await response.text());
   };
 
   return (
-    <>
+    <div className="fade-in">
       <h2>"Welcome to the Login component"</h2>
 
       <form onSubmit={loginUser}>
@@ -49,7 +49,14 @@ function Login() {
           <button type="submit">Login</button>
         </div>
       </form>
-    </>
+
+      <div className="div">
+        <p>Don't have an account?</p>
+        <button type="button" onClick={() => setAuthView("signup")}>
+          Sign Up
+        </button>
+      </div>
+    </div>
   );
 }
 export default Login;

@@ -1,6 +1,7 @@
 // SignUp Component
+import { useState } from "react";
 
-function Signup() {
+function Signup({ setAuthView }) {
   const submitSignUp = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -22,15 +23,15 @@ function Signup() {
         password: password,
       }),
     });
-
+    setAuthView("login");
     console.log("submitSignup");
   };
 
   return (
-    <>
+    <div className="fade-in">
       <h2>"Welcome to the Signup component"</h2>
 
-      <form onSubmit={submitSignUp}>
+      <form onSubmit={() => setAuthView("login")}>
         <div className="div">
           <input
             id="email"
@@ -70,7 +71,7 @@ function Signup() {
           <button type="submit">Sign up</button>
         </div>
       </form>
-    </>
+    </div>
   );
 }
 export default Signup;

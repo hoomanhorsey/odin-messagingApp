@@ -6,6 +6,10 @@ import "../config/passport.js"; // runs passport.use(...) during startup
 
 import passport from "passport";
 
+authRouter.get("/me", (req, res) => {
+  console.log("auth check");
+});
+
 // A new user sends their displayname, email and password. authController.signup creates the account.
 authRouter.post("/signup", authController.signup);
 
@@ -44,11 +48,16 @@ authRouter.post(
 // authRouter.post("/logout", authController.logout);
 
 authRouter.post("/logout", (req, res, next) => {
+  console.log("Hit /api/auth/logout! Current user:", req.user);
+
   req.logout((err) => {
     if (err) {
       return next(err);
     }
-    res.redirect("/");
+    req.session.destroy(() => {
+      res.clearCookie("connect.sid");
+      res.status(200).json({ message: "Logged out" }); // Sends 200 OK instead of 302
+    });
   });
 });
 

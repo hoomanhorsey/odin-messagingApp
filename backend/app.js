@@ -14,7 +14,13 @@ import messagesRouter from "./src/routes/messagesRouter.js";
 const app = express();
 
 // Middleware
-app.use(cors()); // enables CORS for ALL routes
+// app.use(cors()); // enables CORS for ALL routes
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  }),
+);
 app.use(express.json());
 
 // Session startup
