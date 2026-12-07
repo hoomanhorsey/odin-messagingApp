@@ -34,7 +34,6 @@ function App() {
         const data = await response.json();
         setUser(data.user);
         setAuthStatus("loggedIn");
-        s;
       } catch (error) {
         console.error("Could not check session:", error);
         setAuthStatus("error");
@@ -51,7 +50,11 @@ function App() {
       <>
         <p>Auth status: {authStatus}</p>
 
-        <Login setAuthView={setAuthView} setAuthStatus={setAuthStatus} />
+        <Login
+          setUser={setUser}
+          setAuthView={setAuthView}
+          setAuthStatus={setAuthStatus}
+        />
       </>
     ) : (
       <>

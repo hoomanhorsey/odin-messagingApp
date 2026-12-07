@@ -1,25 +1,37 @@
 // Login component
 
-function Login({ setAuthView, setAuthStatus }) {
+function Login({ setUser, setAuthView, setAuthStatus }) {
   const loginUser = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const email = formData.get("email");
     const password = formData.get("password");
 
-    const response = await fetch("http://localhost:3000/api/auth/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        email: email,
-        password: password,
-      }),
-    });
-    setAuthStatus("loggedIn");
-    console.log("Response status:", response.status);
-    console.log("Response body:", await response.text());
+    try {
+      const response = await fetch("http://localhost:3000/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include", // Required so the browser saves the connect.sid cookie
+        body: JSON.stringify({
+          email: email,
+          password: password,
+        }),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        setUser(data.user);
+        setAuthStatus("loggedIn");
+      } else {
+        const errorData = await response.json();
+        console.error("Login failed: ", errorData.message || response.status);
+        alert("Invalid email or password");
+      }
+    } catch (error) {
+      console.error("Network error during login: ", error);
+    }
   };
 
   return (

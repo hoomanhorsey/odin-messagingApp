@@ -10,20 +10,36 @@ function Signup({ setAuthView }) {
     const password = formData.get("password");
     const passwordCheck = formData.get("passwordCheck");
 
+    // 1. Check passwords match before calling the server
+    if (password !== passwordCheck) {
+      alert("Passwords do not match!");
+      return;
+    }
+
     console.log(email, displayName, password, passwordCheck);
 
-    const response = await fetch("http://localhost:3000/api/auth/signup", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        email: email,
-        displayName: displayName,
-        password: password,
-      }),
-    });
-    setAuthView("login");
+    try {
+      const response = await fetch("http://localhost:3000/api/auth/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: email,
+          displayName: displayName,
+          password: password,
+        }),
+      });
+
+      if (response.ok) {
+        setAuthView("login");
+      } else {
+        const errorData = await response.json();
+        console.error("signup failed: ", errorData.message);
+      }
+    } catch (error) {
+      console.error("Network error during signup:", error);
+    }
     console.log("submitSignup");
   };
 
@@ -31,7 +47,7 @@ function Signup({ setAuthView }) {
     <div className="fade-in">
       <h2>"Welcome to the Signup component"</h2>
 
-      <form onSubmit={() => setAuthView("login")}>
+      <form onSubmit={submitSignUp}>
         <div className="div">
           <input
             id="email"

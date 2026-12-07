@@ -19,11 +19,7 @@ authRouter.post("/signup", authController.signup);
 authRouter.post(
   "/login",
   passport.authenticate("local"),
-  //delete this console print check later
-  (req, res, next) => {
-    console.log("POST /login route reached");
-    next();
-  },
+
   (req, res) => {
     res.json({
       user: {
