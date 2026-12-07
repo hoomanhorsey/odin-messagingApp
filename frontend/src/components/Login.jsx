@@ -7,8 +7,6 @@ function Login() {
     const email = formData.get("email");
     const password = formData.get("password");
 
-    console.log(email, password);
-
     const response = await fetch("http://localhost:3000/api/auth/login", {
       method: "POST",
       headers: {
@@ -20,7 +18,8 @@ function Login() {
       }),
     });
 
-    console.log("login");
+    console.log("Response status:", response.status);
+    console.log("Response body:", await response.text());
   };
 
   return (
@@ -29,7 +28,6 @@ function Login() {
 
       <form onSubmit={loginUser}>
         <div className="div">
-          {" "}
           <input
             id="email"
             name="email"
@@ -39,7 +37,6 @@ function Login() {
         </div>
 
         <div className="div">
-          {" "}
           <input
             id="password"
             name="password"
@@ -49,8 +46,7 @@ function Login() {
         </div>
 
         <div className="div">
-          {" "}
-          <button type="submit">Sign up</button>
+          <button type="submit">Login</button>
         </div>
       </form>
     </>

@@ -14,7 +14,6 @@ function App() {
 
   return (
     <>
-      <div>hi</div>
       <Signup />
       <Login />
       <Profile />

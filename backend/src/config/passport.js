@@ -9,41 +9,40 @@ import authRepository from "../repositories/authRepository.js";
 import bcrypt from "bcryptjs";
 
 passport.use(
-  new LocalStrategy(async (email, password, done) => {
-    try {
-      console.log(email, password);
+  new LocalStrategy(
+    { usernameField: "email" },
+    async (email, password, done) => {
+      try {
+        const user = await authRepository.findUser(email);
 
-      const user = await authRepository.findUser(email);
-      console.log(user.passwordHash, password);
+        if (!user) {
+          return done(null, false, { message: "No email registered" });
+        }
+        const match = await bcrypt.compare(password, user.passwordHash);
 
-      console.log("user from database, ", user);
-
-      if (!user) {
-        console.log("DELETE THIS LATER, NO USER");
-        return done(null, false, { message: "Incorrect username" });
+        if (!match) {
+          // passwords do not match!
+          return done(null, false, { message: "Incorrect password" });
+        }
+        return done(null, {
+          id: user.id,
+          email: user.email,
+          displayName: user.displayName,
+        });
+      } catch (err) {
+        return done(err);
       }
-
-      const match = await bcrypt.compare(password, user.passwordHash);
-      if (!match) {
-        // passwords do not match!
-        return done(null, false, { message: "Incorrect password" });
-      }
-      return done(null, user);
-    } catch (err) {
-      return done(err);
-    }
-  }),
+    },
+  ),
 );
 
 passport.serializeUser((user, done) => {
-  console.log("serizalize", user);
   done(null, user.id);
 });
 
 passport.deserializeUser(async (id, done) => {
   try {
     const user = await authRepository.findUserById(id);
-    console.log("deserizale", user);
     done(null, user);
   } catch (err) {
     done(err);

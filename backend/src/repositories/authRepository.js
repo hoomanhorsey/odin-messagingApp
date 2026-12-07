@@ -32,7 +32,7 @@ async function createUser({ displayName, email, passwordHash }) {
 async function findUser(email) {
   return await prisma.user.findUnique({
     where: { email },
-    select: { id: true, email: true, passwordHash: true },
+    select: { id: true, email: true, displayName: true, passwordHash: true },
   });
 }
 

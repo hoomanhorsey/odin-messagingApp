@@ -6,13 +6,6 @@ import "../config/passport.js"; // runs passport.use(...) during startup
 
 import passport from "passport";
 
-console.log("authrouter called");
-// test console log
-
-// authRouter.get("/", (req, res) => {
-//   res.send("Auth router is working!");
-// });
-
 // A new user sends their displayname, email and password. authController.signup creates the account.
 authRouter.post("/signup", authController.signup);
 
@@ -21,16 +14,31 @@ authRouter.post("/signup", authController.signup);
 
 authRouter.post(
   "/login",
+  passport.authenticate("local"),
+  //delete this console print check later
   (req, res, next) => {
-    console.log("POST /login reached");
+    console.log("POST /login route reached");
     next();
   },
-  passport.authenticate("local", {
-    successRedirect: "/", // do these need to be api/auth/login or something
-    failureRedirect: "/", // do these need to be api/auth/login or something
-    failureMessage: true,
-  }),
+  (req, res) => {
+    res.json({
+      user: {
+        id: req.user.id,
+        email: req.user.email,
+      },
+    });
+  },
 );
+
+// OLD DEFAULT ROUTE WITH PASSPORT SESS
+// authRouter.post(
+//   "/login",
+//   passport.authenticate("local", {
+//     successRedirect: "/", // do these need to be api/auth/login or something
+//     failureRedirect: "/", // do these need to be api/auth/login or something
+//     failureMessage: true,
+//   }),
+// );
 
 // A user's session cookie is sent. authController.logout ends the session.
 // authRouter.post("/logout", authController.logout);

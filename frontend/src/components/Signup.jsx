@@ -32,7 +32,6 @@ function Signup() {
 
       <form onSubmit={submitSignUp}>
         <div className="div">
-          {" "}
           <input
             id="email"
             name="email"
@@ -41,7 +40,6 @@ function Signup() {
           ></input>
         </div>
         <div className="div">
-          {" "}
           <input
             id="displayName"
             name="displayName"
@@ -51,7 +49,6 @@ function Signup() {
         </div>
 
         <div className="div">
-          {" "}
           <input
             id="password"
             name="password"
@@ -61,7 +58,6 @@ function Signup() {
         </div>
 
         <div className="div">
-          {" "}
           <input
             id="passwordCheck"
             name="passwordCheck"
@@ -71,7 +67,6 @@ function Signup() {
         </div>
 
         <div className="div">
-          {" "}
           <button type="submit">Sign up</button>
         </div>
       </form>
