@@ -25,9 +25,14 @@ function Login({ setUser, setAuthView, setAuthStatus }) {
         setUser(data.user);
         setAuthStatus("loggedIn");
       } else {
-        const errorData = await response.json();
-        console.error("Login failed: ", errorData.message || response.status);
+        // Stock Passport sends plain text on failure, so don't parse the body
+        console.warn("Login failed with status", response.status);
         alert("Invalid email or password");
+
+        // Previous version commented out. It expected json from the server, but passport only provides plain text and so creates an error.
+        // const errorData = await response.json();
+        // console.error("Login failed: ", errorData.message || response.status);
+        // alert("Invalid email or password");
       }
     } catch (error) {
       console.error("Network error during login: ", error);

@@ -16,13 +16,13 @@ passport.use(
         const user = await authRepository.findUser(email);
 
         if (!user) {
-          return done(null, false, { message: "No email registered" });
+          return done(null, false, { message: "Invalid email or password" });
         }
         const match = await bcrypt.compare(password, user.passwordHash);
 
         if (!match) {
           // passwords do not match!
-          return done(null, false, { message: "Incorrect password" });
+          return done(null, false, { message: "Invalid email or password" });
         }
         return done(null, {
           id: user.id,

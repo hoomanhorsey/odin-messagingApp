@@ -16,6 +16,22 @@ authRouter.post("/signup", authController.signup);
 // User sends their email and password. authController.login checks them and starts a session.
 // authRouter.post("/login", authController.login);
 
+// authRouter.post("/login", (req, res, next) => {
+//   passport.authenticate("local", (err, user, info) => {
+//     if (err) return next(err);
+//     if (!user)
+//       return res.status(401).json({ message: "Invalid email or password" });
+
+//     req.logIn(user, (err) => {
+//       if (err) return next(err);
+//       return res.json({
+//         user: { id: user.id, email: user.email, displayName: user.displayName },
+//       });
+//     });
+//   })(req, res, next);
+// });
+
+//Initial login route without any handling
 authRouter.post(
   "/login",
   passport.authenticate("local"),
@@ -25,6 +41,7 @@ authRouter.post(
       user: {
         id: req.user.id,
         email: req.user.email,
+        displayName: req.user.displayName,
       },
     });
   },
