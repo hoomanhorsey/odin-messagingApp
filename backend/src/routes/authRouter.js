@@ -8,28 +8,22 @@ import passport from "passport";
 
 authRouter.get("/me", (req, res) => {
   console.log("auth check");
+
+  if (!req.isAuthenticated() || !req.user) {
+    return res.status(401).json({ message: "Not authenticated" });
+  }
+
+  return res.json({
+    user: {
+      id: req.user.id,
+      email: req.user.email,
+      displayName: req.user.displayName,
+    },
+  });
 });
 
 // A new user sends their displayname, email and password. authController.signup creates the account.
 authRouter.post("/signup", authController.signup);
-
-// User sends their email and password. authController.login checks them and starts a session.
-// authRouter.post("/login", authController.login);
-
-// authRouter.post("/login", (req, res, next) => {
-//   passport.authenticate("local", (err, user, info) => {
-//     if (err) return next(err);
-//     if (!user)
-//       return res.status(401).json({ message: "Invalid email or password" });
-
-//     req.logIn(user, (err) => {
-//       if (err) return next(err);
-//       return res.json({
-//         user: { id: user.id, email: user.email, displayName: user.displayName },
-//       });
-//     });
-//   })(req, res, next);
-// });
 
 //Initial login route without any handling
 authRouter.post(
@@ -46,19 +40,6 @@ authRouter.post(
     });
   },
 );
-
-// OLD DEFAULT ROUTE WITH PASSPORT SESS
-// authRouter.post(
-//   "/login",
-//   passport.authenticate("local", {
-//     successRedirect: "/", // do these need to be api/auth/login or something
-//     failureRedirect: "/", // do these need to be api/auth/login or something
-//     failureMessage: true,
-//   }),
-// );
-
-// A user's session cookie is sent. authController.logout ends the session.
-// authRouter.post("/logout", authController.logout);
 
 authRouter.post("/logout", (req, res, next) => {
   console.log("Hit /api/auth/logout! Current user:", req.user);

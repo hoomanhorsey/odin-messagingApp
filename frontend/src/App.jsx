@@ -13,7 +13,9 @@ function App() {
   const [authStatus, setAuthStatus] = useState("loggedOut");
   // "checking" | "loggedIn" | "loggedOut" | "error"
   const [authView, setAuthView] = useState("login");
-  // "login" | "logout"
+  // "login" | "signup" (only used when loggedOut)
+  const [appView, setAppView] = useState("conversations");
+  // 'conversations" | "profile" (only used when logged in)
 
   const [user, setUser] = useState(null);
 
@@ -43,37 +45,48 @@ function App() {
   }, []);
 
   if (authStatus === "checking") return <p>Checking session....</p>;
+
   if (authStatus === "error") return <p>Could not connect to the server.</p>;
 
   if (authStatus === "loggedOut") {
     return authView === "login" ? (
       <>
         <p>Auth status: {authStatus}</p>
-
         <Login
           setUser={setUser}
           setAuthView={setAuthView}
           setAuthStatus={setAuthStatus}
+          setAppView={setAppView}
         />
       </>
     ) : (
       <>
         <p>Auth status: {authStatus}</p>
-
         <Signup setAuthView={setAuthView} />
       </>
     );
   }
 
   if (authStatus === "loggedIn") {
-    return (
+    return appView === "conversations" ? (
       <>
-        <Profile />
+        <p>Auth status: {authStatus}</p>
+        <p>App view status: {appView}</p>
+
         <Conversations
           setUser={setUser}
           setAuthStatus={setAuthStatus}
           setAuthView={setAuthView}
+          setAppView={setAppView}
         />
+      </>
+    ) : (
+      <>
+        <p>App view status: {appView}</p>
+
+        <p>Auth status: {authStatus}</p>
+
+        <Profile />
       </>
     );
   }
