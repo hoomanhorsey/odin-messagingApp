@@ -1,8 +1,10 @@
 //Conversations.jsx;
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 function Conversations({ setUser, setAuthStatus, setAuthView }) {
+  const [conversationSummaries, setConversationSummaries] = useState(null);
+
   const submitLogout = async () => {
     try {
       const response = await fetch("http://localhost:3000/api/auth/logout", {
@@ -21,7 +23,7 @@ function Conversations({ setUser, setAuthStatus, setAuthView }) {
   };
 
   useEffect(() => {
-    async function getConversations() {
+    async function getConversationSummaries() {
       try {
         const response = await fetch(
           "http://localhost:3000/api/conversations",
@@ -36,13 +38,16 @@ function Conversations({ setUser, setAuthStatus, setAuthView }) {
           throw new Error(`Failed to load conversations: ${response.status}`);
         }
         const data = await response.json();
+
+        setConversationSummaries(data);
+        console.table(data);
         // manipulate data / store data in state
       } catch (error) {
         console.error(error);
         // TODO - set error state, for UI?
       }
     }
-    getConversations();
+    getConversationSummaries();
   }, []);
 
   return (
@@ -56,7 +61,17 @@ function Conversations({ setUser, setAuthStatus, setAuthView }) {
         </div>
 
         <div className="conversationLayout">
-          <div className="sidebar">Conversations Summary to be here</div>
+          <div className="sidebar">
+            Conversations Summary to be here
+            {conversationSummaries?.map((conversation) => (
+              <div key={conversation.id}>
+                <strong>{conversation.name ?? "Untitled"}</strong>
+                <p>
+                  {conversation.messages[0]?.messageText ?? "No messages yet"}
+                </p>
+              </div>
+            ))}
+          </div>
           <div className="main">Conversation texts to be headers</div>
         </div>
       </div>

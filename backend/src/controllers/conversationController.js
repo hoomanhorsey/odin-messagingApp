@@ -1,10 +1,25 @@
 import conversationService from "../services/conversationService.js";
 console.log("conversation controller called");
 
-async function getConversations(req, res) {
+async function getConversationSummaries(req, res) {
   console.log("conversationController called");
   console.table(req.user);
-  const conversations = await conversationService.getConversations(req.user);
+
+  try {
+    const conversationSummaries =
+      await conversationService.getConversationSummaries(req.user.id);
+    res.status(200).json(conversationSummaries);
+  } catch (error) {
+    console.error("getConversationSummaries failed: ", error);
+    res.status(500).json({ error: "Failed to load conversations" });
+  }
+}
+
+async function createConversation(req, res) {
+  // TODO: insertlogic
+}
+async function deleteConversation(req, res) {
+  // TODO: insertlogic
 }
 // async function getConversations(req, res) {
 //   const { displayName, email, password } = req.body;
@@ -33,5 +48,7 @@ async function getConversations(req, res) {
 // }
 
 export default {
-  getConversations,
+  getConversationSummaries,
+  createConversation,
+  deleteConversation,
 };

@@ -1,7 +1,30 @@
 import { prisma } from "../../lib/prisma.js";
 
-async function getConversations() {
+async function getConversationSummaries(userId) {
   console.log("reached the convo repository");
+  try {
+    const conversationSummaries = await prisma.conversation.findMany({
+      where: {
+        memberships: { some: { userId } },
+      },
+      select: {
+        id: true,
+        name: true,
+        createdAt: true,
+
+        messages: {
+          orderBy: { createdAt: "desc" },
+          take: 1,
+          select: { messageText: true, createdAt: true },
+        },
+      },
+      orderBy: { createdAt: "desc" },
+    });
+    return conversationSummaries;
+  } catch (error) {
+    console.error("Failed to fetch conversations", error);
+    throw error;
+  }
 }
 // async function createUser({ displayName, email, passwordHash }) {
 //   console.log("add logic to put new user in database");
@@ -45,5 +68,5 @@ async function getConversations() {
 // }
 
 export default {
-  getConversations,
+  getConversationSummaries,
 };

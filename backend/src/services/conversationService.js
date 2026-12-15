@@ -1,10 +1,10 @@
 import conversationRepository from "../repositories/conversationRepository.js";
 
-async function getConversations(user) {
+async function getConversationSummaries(userId) {
   console.log("reached the conversation service");
-  return await conversationRepository.getConversations(user);
+  return await conversationRepository.getConversationSummaries(userId);
 }
 
 export default {
-  getConversations,
+  getConversationSummaries,
 };
