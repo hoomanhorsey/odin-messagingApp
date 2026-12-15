@@ -29,7 +29,9 @@ async function signup(req, res) {
   }
 }
 
-async function logout(req, res) {}
+async function logout(req, res) {
+  //Check that this is complete? Or necessary? Or dealt with elsewhere?
+}
 
 export default {
   signup,
