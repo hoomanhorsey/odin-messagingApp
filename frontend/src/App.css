@@ -1,3 +1,7 @@
+* {
+  font-size: 14px;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -21,12 +25,40 @@
 
 .sidebar {
   border: 1px solid red;
+  overflow-y: auto;
 }
 
 .main {
   border: 1px solid blue;
 }
+
+.conversationSummary {
+  height: 100px;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  overflow: hidden;
+  border: 1px solid palegreen;
+  border-radius: 5%;
+  cursor: pointer;
+}
+
+.conversationSummaryTitle {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.conversationSummaryPreview {
+  margin: 4px 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 //// ALL THE CSS AFTER THIS IS FROM THE VITE DEFAULTS
+
 
 
 .counter {

@@ -62,11 +62,12 @@ function Conversations({ setUser, setAuthStatus, setAuthView }) {
 
         <div className="conversationLayout">
           <div className="sidebar">
-            Conversations Summary to be here
             {conversationSummaries?.map((conversation) => (
-              <div key={conversation.id}>
-                <strong>{conversation.name ?? "Untitled"}</strong>
-                <p>
+              <div key={conversation.id} className="conversationSummary">
+                <strong className="conversationSummaryTitle">
+                  {conversation.name ?? "Untitled"}
+                </strong>
+                <p className="conversationSummaryPreview">
                   {conversation.messages[0]?.messageText ?? "No messages yet"}
                 </p>
               </div>
