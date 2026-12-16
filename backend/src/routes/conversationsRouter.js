@@ -4,7 +4,14 @@ import conversationController from "../controllers/conversationController.js";
 
 const conversationRouter = Router();
 
-conversationRouter.get("/", conversationController.getConversationSummaries);
+conversationRouter.get(
+  "/summaries",
+  conversationController.getConversationSummaries,
+);
+conversationRouter.get(
+  "/thread/:conversationId",
+  conversationController.getConversationThread,
+);
 
 conversationRouter.post("/", conversationController.createConversation);
 

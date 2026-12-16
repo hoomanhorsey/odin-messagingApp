@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 
 function Conversations({ setUser, setAuthStatus, setAuthView }) {
   const [conversationSummaries, setConversationSummaries] = useState(null);
+  const [conversationThread, setConversationThread] = useState(
+    "No conversation selected",
+  );
 
   const submitLogout = async () => {
     try {
@@ -26,7 +29,7 @@ function Conversations({ setUser, setAuthStatus, setAuthView }) {
     async function getConversationSummaries() {
       try {
         const response = await fetch(
-          "http://localhost:3000/api/conversations",
+          "http://localhost:3000/api/conversations/summaries",
           { credentials: "include" },
         );
 
@@ -50,6 +53,60 @@ function Conversations({ setUser, setAuthStatus, setAuthView }) {
     getConversationSummaries();
   }, []);
 
+  // useEffect(() => {
+  //   async function getConversationThread() {
+  //     try {
+  //       const response = await fetch(
+  //         "http://localhost:3000/api/conversations",
+  //         { credentials: "include" },
+  //       );
+
+  //       if (response.status === 401) {
+  //         //TODO: redirect to login
+  //         return;
+  //       }
+  //       if (!response.ok) {
+  //         throw new Error(`Failed to load conversations: ${response.status}`);
+  //       }
+  //       const data = await response.json();
+
+  //       setConversationSummaries(data);
+  //       console.table(data);
+  //       // manipulate data / store data in state
+  //     } catch (error) {
+  //       console.error(error);
+  //       // TODO - set error state, for UI?
+  //     }
+  //   }
+  //   getConversationThread();
+  // }, []);
+
+  async function getConversationThread(conversationId) {
+    alert("test the machine " + conversationId);
+
+    try {
+      const response = await fetch(
+        `http://localhost:3000/api/conversations/thread/${conversationId}`,
+        { credentials: "include" },
+      );
+      if (response.status === 401) {
+        //TODO: redirect to login
+        return;
+      }
+      if (!response.ok) {
+        throw new Error(`Failed to load conversations: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.table(data);
+
+      setConversationThread(data);
+    } catch (error) {
+      console.error(error);
+      // TODO - set error state, for UI?
+    }
+  }
+
   return (
     <>
       <div className="fade-in">
@@ -63,9 +120,13 @@ function Conversations({ setUser, setAuthStatus, setAuthView }) {
         <div className="conversationLayout">
           <div className="sidebar">
             {conversationSummaries?.map((conversation) => (
-              <div key={conversation.id} className="conversationSummary">
+              <div
+                key={conversation.id}
+                className="conversationSummary"
+                onClick={() => getConversationThread(conversation.id)}
+              >
                 <strong className="conversationSummaryTitle">
-                  {conversation.name ?? "Untitled"}
+                  {conversation.id ?? "Untitled"}
                 </strong>
                 <p className="conversationSummaryPreview">
                   {conversation.messages[0]?.messageText ?? "No messages yet"}
@@ -73,7 +134,15 @@ function Conversations({ setUser, setAuthStatus, setAuthView }) {
               </div>
             ))}
           </div>
-          <div className="main">Conversation texts to be headers</div>
+
+          <div className="main">
+            {conversationThread?.messages?.map((message) => (
+              <div key={message.createdAt} className="message">
+                <strong> {message.createdAt}</strong>
+                <p>{message.messageText}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </>

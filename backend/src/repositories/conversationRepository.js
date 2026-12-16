@@ -26,6 +26,35 @@ async function getConversationSummaries(userId) {
     throw error;
   }
 }
+
+async function getConversationThread(conversationId, userId) {
+  try {
+    const conversationThread = await prisma.conversation.findUnique({
+      where: {
+        id: conversationId,
+        memberships: {
+          some: { userId: userId },
+        },
+      },
+
+      select: {
+        id: true,
+        name: true,
+        createdAt: true,
+
+        messages: {
+          orderBy: { createdAt: "asc" },
+          select: { messageText: true, createdAt: true },
+        },
+      },
+    });
+    return conversationThread;
+  } catch (error) {
+    console.error("Failed to fetch conversation thread", error);
+    throw error;
+  }
+}
+
 // async function createUser({ displayName, email, passwordHash }) {
 //   console.log("add logic to put new user in database");
 //   console.log(displayName, email);
@@ -69,4 +98,5 @@ async function getConversationSummaries(userId) {
 
 export default {
   getConversationSummaries,
+  getConversationThread,
 };

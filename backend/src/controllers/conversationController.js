@@ -15,6 +15,26 @@ async function getConversationSummaries(req, res) {
   }
 }
 
+async function getConversationThread(req, res) {
+  console.log("conversationController called from getConversation Thread");
+
+  const conversationId = parseInt(req.params.conversationId);
+  console.log(conversationId);
+
+  try {
+    const conversationThread = await conversationService.getConversationThread(
+      conversationId,
+      req.user.id,
+    );
+
+    console.table(conversationThread);
+    res.status(200).json(conversationThread);
+  } catch (error) {
+    console.error("getConversationThread failed: ", error);
+    res.status(500).json({ error: "Failed to load conversation thread" });
+  }
+}
+
 async function createConversation(req, res) {
   // TODO: insertlogic
 }
@@ -49,6 +69,7 @@ async function deleteConversation(req, res) {
 
 export default {
   getConversationSummaries,
+  getConversationThread,
   createConversation,
   deleteConversation,
 };

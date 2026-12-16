@@ -5,6 +5,15 @@ async function getConversationSummaries(userId) {
   return await conversationRepository.getConversationSummaries(userId);
 }
 
+async function getConversationThread(conversationId, userId) {
+  console.log("reached the conversation service, thread");
+  return await conversationRepository.getConversationThread(
+    conversationId,
+    userId,
+  );
+}
+
 export default {
   getConversationSummaries,
+  getConversationThread,
 };

@@ -57,6 +57,9 @@
   overflow: hidden;
 }
 
+.message {
+  border: 1px solid yellow;
+}
 //// ALL THE CSS AFTER THIS IS FROM THE VITE DEFAULTS
 
 
