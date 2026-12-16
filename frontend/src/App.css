@@ -59,7 +59,18 @@
 
 .message {
   border: 1px solid yellow;
+  padding: 8px;
+  margin: 8px;
+  border-radius: 5px;
 }
+
+.newMessageInputBox {
+  width: 100%;
+  max-width: 600px;
+  height: 150px;
+  padding: 10px;
+}
+
 //// ALL THE CSS AFTER THIS IS FROM THE VITE DEFAULTS
 
 

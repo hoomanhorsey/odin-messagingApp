@@ -136,12 +136,21 @@ function Conversations({ setUser, setAuthStatus, setAuthView }) {
           </div>
 
           <div className="main">
-            {conversationThread?.messages?.map((message) => (
-              <div key={message.createdAt} className="message">
-                <strong> {message.createdAt}</strong>
-                <p>{message.messageText}</p>
-              </div>
-            ))}
+            <div className="messagePanel">
+              {conversationThread?.messages?.map((message) => (
+                <div key={message.createdAt} className="message">
+                  <strong> {message.createdAt}</strong>
+                  <p>{message.messageText}</p>
+                </div>
+              ))}
+            </div>
+            <div className="newMessageInput">
+              <textarea
+                className="newMessageInputBox"
+                placeholder="Message"
+              ></textarea>
+              <button>Send</button>
+            </div>
           </div>
         </div>
       </div>
