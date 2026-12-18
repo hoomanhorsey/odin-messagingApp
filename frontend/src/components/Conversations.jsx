@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-function Conversations({ setUser, setAuthStatus, setAuthView }) {
+function Conversations({ user, setUser, setAuthStatus, setAuthView }) {
   const [conversationSummaries, setConversationSummaries] = useState(null);
   const [conversationThread, setConversationThread] = useState(
     "No conversation selected",
@@ -100,6 +100,11 @@ function Conversations({ setUser, setAuthStatus, setAuthView }) {
       const data = await response.json();
       console.table(data);
 
+      const isUser = data.author?.id === user.id;
+      console.log(data.author?.id);
+      console.log(user.id);
+      console.log(isUser);
+
       setConversationThread(data);
     } catch (error) {
       console.error(error);
@@ -111,6 +116,8 @@ function Conversations({ setUser, setAuthStatus, setAuthView }) {
     <>
       <div className="fade-in">
         <div>"This is the Conversations component"</div>
+        <div>{user.displayName}</div>
+        <div> userId - {user.id}</div>
         <div>
           <button type="button" onClick={submitLogout}>
             Log out
@@ -135,22 +142,60 @@ function Conversations({ setUser, setAuthStatus, setAuthView }) {
             ))}
           </div>
 
-          <div className="main">
+          {/* <div className="main">
             <div className="messagePanel">
               {conversationThread?.messages?.map((message) => (
-                <div key={message.createdAt} className="message">
-                  <strong> {message.createdAt}</strong>
-                  <p>{message.messageText}</p>
+
+                
+                <div key={message.id} className="message">
+                  {message.author.displayName !== user.displayName && (
+                    <strong> {message.author?.displayName}</strong>
+                  )}
+
+                  {message.author.displayName === user.displayName ? (
+                    <p className="userMessage">{message.messageText}</p>
+                  ) : (
+                    <p className="otherPartyMessage">{message.messageText}</p>
+                  )}
                 </div>
               ))}
+            </div> */}
+
+          <div className="main">
+            <div className="messagePanel">
+              {conversationThread?.messages?.map((message) => {
+                const isUser = message.author?.id === user.id;
+
+                return (
+                  <div
+                    key={message.id}
+                    className={`message ${isUser ? "userMessage" : "otherPartyMessage"}`}
+                  >
+                    {!isUser && (
+                      <strong>
+                        {message.author?.displayName ?? "Deleted user"}
+                      </strong>
+                    )}
+                    <p>{message.messageText}</p>
+                  </div>
+                );
+              })}
             </div>
-            <div className="newMessageInput">
-              <textarea
-                className="newMessageInputBox"
-                placeholder="Message"
-              ></textarea>
-              <button>Send</button>
-            </div>
+
+            {typeof conversationThread === "string" && (
+              <div>{conversationThread} </div>
+            )}
+
+            {typeof conversationThread === "object" &&
+              conversationThread !== null && (
+                <div className="newMessageInput">
+                  <textarea
+                    className="newMessageInputBox"
+                    placeholder="Message"
+                  ></textarea>
+                  <button>Send</button>
+                </div>
+              )}
           </div>
         </div>
       </div>

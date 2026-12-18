@@ -58,10 +58,19 @@
 }
 
 .message {
+  width: 66.67%;
   border: 1px solid yellow;
   padding: 8px;
   margin: 8px;
   border-radius: 5px;
+}
+
+.userMessage {
+  margin-left: auto;
+}
+
+.otherPartyMessage {
+  margin-right: auto;
 }
 
 .newMessageInputBox {

@@ -35,6 +35,7 @@ function App() {
         }
         const data = await response.json();
         setUser(data.user);
+        console.log(data.user);
         setAuthStatus("loggedIn");
       } catch (error) {
         console.error("Could not check session:", error);
@@ -74,6 +75,7 @@ function App() {
         <p>App view status: {appView}</p>
 
         <Conversations
+          user={user}
           setUser={setUser}
           setAuthStatus={setAuthStatus}
           setAuthView={setAuthView}

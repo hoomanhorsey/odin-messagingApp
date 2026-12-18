@@ -44,7 +44,14 @@ async function getConversationThread(conversationId, userId) {
 
         messages: {
           orderBy: { createdAt: "asc" },
-          select: { messageText: true, createdAt: true },
+          select: {
+            id: true,
+            messageText: true,
+            createdAt: true,
+            author: {
+              select: { id: true, displayName: true, avatar: true },
+            },
+          },
         },
       },
     });
