@@ -2,12 +2,28 @@
 
 import { useEffect, useState } from "react";
 
+function formatTimeStamp(isoString) {
+  return new Date(isoString).toLocaleString(undefined, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
 function Conversations({ user, setUser, setAuthStatus, setAuthView }) {
   const [conversationSummaries, setConversationSummaries] = useState(null);
   const [conversationThread, setConversationThread] = useState(
     "No conversation selected",
   );
 
+  const sendMessage = async (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const messageText = formData.get("messageText");
+    alert(messageText);
+  };
   const submitLogout = async () => {
     try {
       const response = await fetch("http://localhost:3000/api/auth/logout", {
@@ -53,37 +69,7 @@ function Conversations({ user, setUser, setAuthStatus, setAuthView }) {
     getConversationSummaries();
   }, []);
 
-  // useEffect(() => {
-  //   async function getConversationThread() {
-  //     try {
-  //       const response = await fetch(
-  //         "http://localhost:3000/api/conversations",
-  //         { credentials: "include" },
-  //       );
-
-  //       if (response.status === 401) {
-  //         //TODO: redirect to login
-  //         return;
-  //       }
-  //       if (!response.ok) {
-  //         throw new Error(`Failed to load conversations: ${response.status}`);
-  //       }
-  //       const data = await response.json();
-
-  //       setConversationSummaries(data);
-  //       console.table(data);
-  //       // manipulate data / store data in state
-  //     } catch (error) {
-  //       console.error(error);
-  //       // TODO - set error state, for UI?
-  //     }
-  //   }
-  //   getConversationThread();
-  // }, []);
-
   async function getConversationThread(conversationId) {
-    alert("test the machine " + conversationId);
-
     try {
       const response = await fetch(
         `http://localhost:3000/api/conversations/thread/${conversationId}`,
@@ -142,25 +128,6 @@ function Conversations({ user, setUser, setAuthStatus, setAuthView }) {
             ))}
           </div>
 
-          {/* <div className="main">
-            <div className="messagePanel">
-              {conversationThread?.messages?.map((message) => (
-
-                
-                <div key={message.id} className="message">
-                  {message.author.displayName !== user.displayName && (
-                    <strong> {message.author?.displayName}</strong>
-                  )}
-
-                  {message.author.displayName === user.displayName ? (
-                    <p className="userMessage">{message.messageText}</p>
-                  ) : (
-                    <p className="otherPartyMessage">{message.messageText}</p>
-                  )}
-                </div>
-              ))}
-            </div> */}
-
           <div className="main">
             <div className="messagePanel">
               {conversationThread?.messages?.map((message) => {
@@ -176,6 +143,8 @@ function Conversations({ user, setUser, setAuthStatus, setAuthView }) {
                         {message.author?.displayName ?? "Deleted user"}
                       </strong>
                     )}
+                    <p>{formatTimeStamp(message.createdAt)}</p>
+
                     <p>{message.messageText}</p>
                   </div>
                 );
@@ -188,13 +157,16 @@ function Conversations({ user, setUser, setAuthStatus, setAuthView }) {
 
             {typeof conversationThread === "object" &&
               conversationThread !== null && (
-                <div className="newMessageInput">
+                <form onSubmit={sendMessage} className="newMessageInput">
                   <textarea
+                    id="messageText"
+                    name="messageText"
+                    type="text"
                     className="newMessageInputBox"
                     placeholder="Message"
                   ></textarea>
                   <button>Send</button>
-                </div>
+                </form>
               )}
           </div>
         </div>
