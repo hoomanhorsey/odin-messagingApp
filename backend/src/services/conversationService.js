@@ -13,7 +13,13 @@ async function getConversationThread(conversationId, userId) {
   );
 }
 
+async function sendMessage(conversationId, userId, messageText) {
+  console.log("hi");
+  return await conversationRepository.sendMessage();
+}
+
 export default {
   getConversationSummaries,
   getConversationThread,
+  sendMessage,
 };

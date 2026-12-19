@@ -2,9 +2,6 @@ import conversationService from "../services/conversationService.js";
 console.log("conversation controller called");
 
 async function getConversationSummaries(req, res) {
-  console.log("conversationController called");
-  console.table(req.user);
-
   try {
     const conversationSummaries =
       await conversationService.getConversationSummaries(req.user.id);
@@ -16,10 +13,7 @@ async function getConversationSummaries(req, res) {
 }
 
 async function getConversationThread(req, res) {
-  console.log("conversationController called from getConversation Thread");
-
   const conversationId = parseInt(req.params.conversationId);
-  console.log(conversationId);
 
   try {
     const conversationThread = await conversationService.getConversationThread(
@@ -27,12 +21,30 @@ async function getConversationThread(req, res) {
       req.user.id,
     );
 
-    console.table(conversationThread);
     res.status(200).json(conversationThread);
   } catch (error) {
     console.error("getConversationThread failed: ", error);
     res.status(500).json({ error: "Failed to load conversation thread" });
   }
+}
+
+async function sendMessage(req, res) {
+  const { messageText } = req.body;
+
+  console.log(messageText);
+
+  console.log(req.params.conversationId);
+
+  const conversationId = parseInt(req.params.conversationId);
+  const userId = req.user.id;
+
+  try {
+    const messageSent = await conversationService.sendMessage(
+      conversationId,
+      userId,
+      messageText,
+    );
+  } catch (error) {}
 }
 
 async function createConversation(req, res) {
@@ -70,6 +82,7 @@ async function deleteConversation(req, res) {
 export default {
   getConversationSummaries,
   getConversationThread,
+  sendMessage,
   createConversation,
   deleteConversation,
 };

@@ -62,6 +62,10 @@ async function getConversationThread(conversationId, userId) {
   }
 }
 
+async function sendMessage(conversationId, userId, messageText) {
+  console.log("it got to the repo");
+}
+
 // async function createUser({ displayName, email, passwordHash }) {
 //   console.log("add logic to put new user in database");
 //   console.log(displayName, email);
@@ -106,4 +110,5 @@ async function getConversationThread(conversationId, userId) {
 export default {
   getConversationSummaries,
   getConversationThread,
+  sendMessage,
 };

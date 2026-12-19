@@ -13,6 +13,11 @@ conversationRouter.get(
   conversationController.getConversationThread,
 );
 
+conversationRouter.post(
+  "/:conversationId/messages",
+  conversationController.sendMessage,
+);
+
 conversationRouter.post("/", conversationController.createConversation);
 
 conversationRouter.delete("/", conversationController.deleteConversation);
