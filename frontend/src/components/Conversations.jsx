@@ -20,11 +20,11 @@ function Conversations({ user, setUser, setAuthStatus, setAuthView }) {
 
   const sendMessage = async (event) => {
     event.preventDefault();
+    const form = event.currentTarget;
     const formData = new FormData(event.currentTarget);
     const messageText = formData.get("messageText");
     alert(messageText);
 
-    console.log("conversationID", +conversationThread.id);
     try {
       const response = await fetch(
         `http://localhost:3000/api/conversations/${conversationThread.id}/messages`,
@@ -39,6 +39,8 @@ function Conversations({ user, setUser, setAuthStatus, setAuthView }) {
         const data = await response.json();
         console.log("deal with the sent message response.");
         console.table(data);
+        form.reset();
+        await getConversationThread(conversationThread.id);
       }
     } catch (error) {
       console.error("Send message failed", error);
@@ -92,7 +94,7 @@ function Conversations({ user, setUser, setAuthStatus, setAuthView }) {
   async function getConversationThread(conversationId) {
     try {
       const response = await fetch(
-        `http://localhost:3000/api/conversations/thread/${conversationId}`,
+        `http://localhost:3000/api/conversations/${conversationId}/messages`,
         { credentials: "include" },
       );
       if (response.status === 401) {
@@ -104,11 +106,6 @@ function Conversations({ user, setUser, setAuthStatus, setAuthView }) {
       }
 
       const data = await response.json();
-
-      const isUser = data.author?.id === user.id;
-      console.log(data.author?.id);
-      console.log(user.id);
-      console.log(isUser);
 
       setConversationThread(data);
     } catch (error) {

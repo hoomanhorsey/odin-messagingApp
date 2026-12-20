@@ -64,34 +64,21 @@ async function getConversationThread(conversationId, userId) {
 
 async function sendMessage(conversationId, userId, messageText) {
   console.log("it got to the repo");
+
+  try {
+    const messageResult = await prisma.message.create({
+      data: {
+        messageText: messageText,
+        conversationId: conversationId,
+        authorId: userId,
+      },
+    });
+    return messageResult;
+  } catch (error) {
+    console.error("Failed to send message", error);
+    throw error;
+  }
 }
-
-// async function createUser({ displayName, email, passwordHash }) {
-//   console.log("add logic to put new user in database");
-//   console.log(displayName, email);
-
-//   try {
-//     return await prisma.user.create({
-//       data: {
-//         displayName,
-//         email,
-//         passwordHash,
-//       },
-//     });
-//   } catch (error) {
-//     if (error.code === "P2002") {
-//       console.log("duplicate error", error.code, error.message);
-//       const fields = error.meta?.target ?? [];
-//       const message = fields.includes("email")
-//         ? "Email already registered"
-//         : "Username already taken";
-//       const err = new Error(message, { cause: error });
-//       err.statusCode = 409;
-//       throw err;
-//     }
-//     throw error;
-//   }
-// }
 
 // async function findUser(email) {
 //   return await prisma.user.findUnique({

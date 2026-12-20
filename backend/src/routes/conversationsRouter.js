@@ -9,7 +9,7 @@ conversationRouter.get(
   conversationController.getConversationSummaries,
 );
 conversationRouter.get(
-  "/thread/:conversationId",
+  "/:conversationId/messages",
   conversationController.getConversationThread,
 );
 

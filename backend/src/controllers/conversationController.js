@@ -31,19 +31,17 @@ async function getConversationThread(req, res) {
 async function sendMessage(req, res) {
   const { messageText } = req.body;
 
-  console.log(messageText);
-
-  console.log(req.params.conversationId);
-
   const conversationId = parseInt(req.params.conversationId);
   const userId = req.user.id;
 
   try {
-    const messageSent = await conversationService.sendMessage(
+    const messageResult = await conversationService.sendMessage(
       conversationId,
       userId,
       messageText,
     );
+
+    res.status(200).json(messageResult);
   } catch (error) {}
 }
 
