@@ -9,16 +9,19 @@ import Profile from "./components/Profile.jsx";
 import Conversations from "./components/Conversations/Conversations.jsx";
 
 function App() {
-  // const [count, setCount] = useState(0)
-
-  const [authStatus, setAuthStatus] = useState("loggedOut");
-  // "checking" | "loggedIn" | "loggedOut" | "error"
-  const [authView, setAuthView] = useState("login");
-  // "login" | "signup" (only used when loggedOut)
-  const [appView, setAppView] = useState("conversations");
-  // 'conversations" | 'newConversation' |  "profile" (only used when logged in)
-
   const [user, setUser] = useState(null);
+  const [screen, setScreen] = useState("checking");
+  // 'checking'
+  //  'login' | 'signup' | 'conversations" | 'newConversation' |  "profile" (only used when logged in)
+
+  // "login" | "signup" (only used when loggedOut) | loggedout
+
+  // const [authStatus, setAuthStatus] = useState("loggedOut");
+  // "checking" | "loggedIn" | "loggedOut" | "error"
+  // const [authView, setAuthView] = useState("login");
+  // "login" | "signup" (only used when loggedOut)
+  // const [appView, setAppView] = useState("conversations");
+  // 'conversations" | 'newConversation' |  "profile" (only used when logged in)
 
   useEffect(() => {
     async function checkSession() {
@@ -28,64 +31,50 @@ function App() {
         });
 
         if (response.status === 401) {
-          setAuthStatus("loggedOut");
+          setUser(null);
+          setScreen("login");
           return;
         }
         if (!response.ok) {
           throw new Error(`Session check failed: ${response.status}`);
         }
         const data = await response.json();
+        console.table(data.user);
         setUser(data.user);
-        console.log(data.user);
-        setAuthStatus("loggedIn");
+        setScreen("conversations");
       } catch (error) {
         console.error("Could not check session:", error);
-        setAuthStatus("error");
+        // setAuthStatus("error");
       }
     }
     checkSession();
   }, []);
 
-  if (authStatus === "checking") return <p>Checking session....</p>;
+  if (screen === "checking") return <p>Checking session....</p>;
 
-  if (authStatus === "error") return <p>Could not connect to the server.</p>;
+  if (screen === "error") return <p>Could not connect to the server.</p>;
 
-  if (authStatus === "loggedOut") {
-    return authView === "login" ? (
+  if (user === null) {
+    return screen === "signup" ? (
       <>
-        <p>Auth status: {authStatus}</p>
-        <Login
-          setUser={setUser}
-          setAuthView={setAuthView}
-          setAuthStatus={setAuthStatus}
-          setAppView={setAppView}
-        />
+        <p>screen not longin loginstatus: {screen}</p>
+        <Signup setScreen={setScreen} />
       </>
     ) : (
       <>
-        <p>Auth status: {authStatus}</p>
-        <Signup setAuthView={setAuthView} />
+        <p>screen it is loginstatus: {screen}</p>
+        <Login setUser={setUser} setScreen={setScreen} />
       </>
     );
   }
 
-  if (authStatus === "loggedIn") {
-    return appView === "conversations" ? (
+  if (user !== null) {
+    return screen === "conversations" ? (
       <>
-        <p>Auth status: {authStatus}</p>
-        <p>App view status: {appView}</p>
-        <Logout
-          setAuthStatus={setAuthStatus}
-          setAuthView={setAuthView}
-          setUser={setUser}
-        />
-        <Conversations
-          user={user}
-          setUser={setUser}
-          setAuthStatus={setAuthStatus}
-          setAuthView={setAuthView}
-          setAppView={setAppView}
-        />
+        <p>Screen state: {screen}</p>
+
+        <Logout setUser={setUser} setScreen={setScreen} />
+        <Conversations user={user} setUser={setUser} setScreen={setScreen} />
       </>
     ) : (
       <>
@@ -98,12 +87,12 @@ function App() {
     );
   }
 
-  return (
-    <>
-      <p>Auth status: {authStatus}</p>
-      <Signup setAuthView={setAuthView} />
-    </>
-  );
+  // return (
+  //   <>
+  //     <p>Auth status: {authStatus}</p>
+  //     <Signup setAuthView={setAuthView} setScreen={setScreen} />
+  //   </>
+  // );
 }
 
 export default App;

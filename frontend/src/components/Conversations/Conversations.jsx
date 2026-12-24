@@ -12,13 +12,7 @@ function formatTimeStamp(isoString) {
   });
 }
 
-function Conversations({
-  user,
-  setUser,
-  setAuthStatus,
-  setAuthView,
-  setAppView,
-}) {
+function Conversations({ user, setUser, setScreen }) {
   const [conversationSummaries, setConversationSummaries] = useState(null);
   const [conversationThread, setConversationThread] = useState(
     "No conversation selected",
@@ -114,13 +108,15 @@ function Conversations({
       <div className="fade-in">
         <div>"This is the Conversations component"</div>
         <div>{user.displayName}</div>
+        <p>user status : {user.displayName}</p>
+
         <div> userId - {user.id}</div>
 
         <div className="conversationLayout">
           <div className="sidebar">
             <div className="sidebarTitle">Chats</div>
             <div>
-              <button onClick={() => setAppView("newConversation")}>
+              <button onClick={() => setScreen("newConversation")}>
                 Start a new conversation
               </button>{" "}
             </div>

@@ -1,7 +1,7 @@
 // SignUp Component
 import { useState } from "react";
 
-function Signup({ setAuthView }) {
+function Signup({ setScreen }) {
   const submitSignUp = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -32,7 +32,7 @@ function Signup({ setAuthView }) {
       });
 
       if (response.ok) {
-        setAuthView("login");
+        setScreen("login");
       } else {
         const errorData = await response.json();
         console.error("signup failed: ", errorData.message);

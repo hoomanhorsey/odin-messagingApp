@@ -1,6 +1,6 @@
 // Login component
 
-function Login({ setUser, setAuthView, setAuthStatus, setAppView }) {
+function Login({ setUser, setScreen, setAuthView, setAuthStatus, setAppView }) {
   const loginUser = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -23,8 +23,7 @@ function Login({ setUser, setAuthView, setAuthStatus, setAppView }) {
       if (response.ok) {
         const data = await response.json();
         setUser(data.user);
-        setAuthStatus("loggedIn");
-        setAppView("conversations");
+        setScreen("conversations");
       } else {
         // Stock Passport sends plain text on failure, so don't parse the body
         console.warn("Login failed with status", response.status);
@@ -70,7 +69,7 @@ function Login({ setUser, setAuthView, setAuthStatus, setAppView }) {
 
       <div className="div">
         <p>Don't have an account?</p>
-        <button type="button" onClick={() => setAuthView("signup")}>
+        <button type="button" onClick={() => setScreen("signup")}>
           Sign Up
         </button>
       </div>
