@@ -53,23 +53,6 @@ function Conversations({
     }
   };
 
-  const submitLogout = async () => {
-    try {
-      const response = await fetch("http://localhost:3000/api/auth/logout", {
-        method: "POST",
-        credentials: "include",
-      });
-      if (response.ok) {
-        console.log("user set as null");
-        setAuthStatus("loggedOut");
-        setAuthView("login");
-        setUser(null);
-      }
-    } catch (error) {
-      console.error("Logout failed:", error);
-    }
-  };
-
   useEffect(() => {
     async function getConversationSummaries() {
       try {
@@ -132,11 +115,6 @@ function Conversations({
         <div>"This is the Conversations component"</div>
         <div>{user.displayName}</div>
         <div> userId - {user.id}</div>
-        <div>
-          <button type="button" onClick={submitLogout}>
-            Log out
-          </button>
-        </div>
 
         <div className="conversationLayout">
           <div className="sidebar">

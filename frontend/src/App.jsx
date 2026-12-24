@@ -4,8 +4,9 @@ import "./App.css";
 
 import Signup from "./components/Signup.jsx";
 import Login from "./components/Login.jsx";
+import Logout from "./components/Conversations/Logout.jsx";
 import Profile from "./components/Profile.jsx";
-import Conversations from "./components/Conversations.jsx";
+import Conversations from "./components/Conversations/Conversations.jsx";
 
 function App() {
   // const [count, setCount] = useState(0)
@@ -73,7 +74,11 @@ function App() {
       <>
         <p>Auth status: {authStatus}</p>
         <p>App view status: {appView}</p>
-
+        <Logout
+          setAuthStatus={setAuthStatus}
+          setAuthView={setAuthView}
+          setUser={setUser}
+        />
         <Conversations
           user={user}
           setUser={setUser}
