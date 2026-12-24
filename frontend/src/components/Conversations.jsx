@@ -12,7 +12,13 @@ function formatTimeStamp(isoString) {
   });
 }
 
-function Conversations({ user, setUser, setAuthStatus, setAuthView }) {
+function Conversations({
+  user,
+  setUser,
+  setAuthStatus,
+  setAuthView,
+  setAppView,
+}) {
   const [conversationSummaries, setConversationSummaries] = useState(null);
   const [conversationThread, setConversationThread] = useState(
     "No conversation selected",
@@ -114,6 +120,12 @@ function Conversations({ user, setUser, setAuthStatus, setAuthView }) {
     }
   }
 
+  async function newConversation() {
+    alert("newconversation");
+    try {
+    } catch (error) {}
+  }
+
   return (
     <>
       <div className="fade-in">
@@ -128,20 +140,28 @@ function Conversations({ user, setUser, setAuthStatus, setAuthView }) {
 
         <div className="conversationLayout">
           <div className="sidebar">
-            {conversationSummaries?.map((conversation) => (
-              <div
-                key={conversation.id}
-                className="conversationSummary"
-                onClick={() => getConversationThread(conversation.id)}
-              >
-                <strong className="conversationSummaryTitle">
-                  {conversation.id ?? "Untitled"}
-                </strong>
-                <p className="conversationSummaryPreview">
-                  {conversation.messages[0]?.messageText ?? "No messages yet"}
-                </p>
-              </div>
-            ))}
+            <div className="sidebarTitle">Chats</div>
+            <div>
+              <button onClick={() => setAppView("newConversation")}>
+                Start a new conversation
+              </button>{" "}
+            </div>
+            <div>
+              {conversationSummaries?.map((conversation) => (
+                <div
+                  key={conversation.id}
+                  className="conversationSummary"
+                  onClick={() => getConversationThread(conversation.id)}
+                >
+                  <strong className="conversationSummaryTitle">
+                    {conversation.id ?? "Untitled"}
+                  </strong>
+                  <p className="conversationSummaryPreview">
+                    {conversation.messages[0]?.messageText ?? "No messages yet"}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="main">

@@ -28,6 +28,10 @@
   overflow-y: auto;
 }
 
+.sidebarTitle {
+  font-size: 40px;
+}
+
 .main {
   border: 1px solid blue;
 }

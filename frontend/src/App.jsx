@@ -15,7 +15,7 @@ function App() {
   const [authView, setAuthView] = useState("login");
   // "login" | "signup" (only used when loggedOut)
   const [appView, setAppView] = useState("conversations");
-  // 'conversations" | "profile" (only used when logged in)
+  // 'conversations" | 'newConversation' |  "profile" (only used when logged in)
 
   const [user, setUser] = useState(null);
 
