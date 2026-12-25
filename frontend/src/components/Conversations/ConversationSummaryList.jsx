@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-function ConversationSummaryList({ conversationId }) {
+function ConversationSummaryList({ getConversationThread }) {
   const [conversationSummaries, setConversationSummaries] = useState(null);
 
   useEffect(() => {
@@ -29,28 +29,6 @@ function ConversationSummaryList({ conversationId }) {
     }
     getConversationSummaries();
   }, []);
-
-  async function getConversationThread(conversationSummaries) {
-    try {
-      const response = await fetch(
-        `http://localhost:3000/api/conversations/${conversationId}/messages`,
-        { credentials: "include" },
-      );
-      if (response.status === 401) {
-        //TODO: redirect to login
-        return;
-      }
-      if (!response.ok) {
-        throw new Error(`Failed to load conversations: ${response.status}`);
-      }
-
-      const data = await response.json();
-      setConversationThread(data);
-    } catch (error) {
-      console.error(error);
-      //   TODO - set error state, for UI?
-    }
-  }
 
   return (
     <div>

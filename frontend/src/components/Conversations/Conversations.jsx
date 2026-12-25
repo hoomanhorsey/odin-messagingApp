@@ -3,19 +3,10 @@
 import { useState } from "react";
 
 import ConversationSummaryList from "./ConversationSummaryList.jsx";
-
-function formatTimeStamp(isoString) {
-  return new Date(isoString).toLocaleString(undefined, {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
+import ConversationThread from "./ConversationThread.jsx";
+import SendMessageForm from "./SendMessageForm.jsx";
 
 function Conversations({ user, setUser, setScreen }) {
-  // const [conversationSummaries, setConversationSummaries] = useState(null);
   const [conversationThread, setConversationThread] = useState(
     "No conversation selected",
   );
@@ -49,55 +40,26 @@ function Conversations({ user, setUser, setScreen }) {
     }
   };
 
-  // useEffect(() => {
-  //   async function getConversationSummaries() {
-  //     try {
-  //       const response = await fetch(
-  //         "http://localhost:3000/api/conversations/summaries",
-  //         { credentials: "include" },
-  //       );
-
-  //       if (response.status === 401) {
-  //         //TODO: redirect to login
-  //         return;
-  //       }
-  //       if (!response.ok) {
-  //         throw new Error(`Failed to load conversations: ${response.status}`);
-  //       }
-  //       const data = await response.json();
-
-  //       setConversationSummaries(data);
-  //       // manipulate data / store data in state
-  //     } catch (error) {
-  //       console.error(error);
-  //       // TODO - set error state, for UI?
-  //     }
-  //   }
-  //   getConversationSummaries();
-  // }, []);
-
-  // async function getConversationThread(conversationId) {
-  //   try {
-  //     const response = await fetch(
-  //       `http://localhost:3000/api/conversations/${conversationId}/messages`,
-  //       { credentials: "include" },
-  //     );
-  //     if (response.status === 401) {
-  //       //TODO: redirect to login
-  //       return;
-  //     }
-  //     if (!response.ok) {
-  //       throw new Error(`Failed to load conversations: ${response.status}`);
-  //     }
-
-  //     const data = await response.json();
-
-  //     setConversationThread(data);
-  //   } catch (error) {
-  //     console.error(error);
-  //     // TODO - set error state, for UI?
-  //   }
-  // }
+  async function getConversationThread(conversationId) {
+    try {
+      const response = await fetch(
+        `http://localhost:3000/api/conversations/${conversationId}/messages`,
+        { credentials: "include" },
+      );
+      if (response.status === 401) {
+        //TODO: redirect to login
+        return;
+      }
+      if (!response.ok) {
+        throw new Error(`Failed to load conversations: ${response.status}`);
+      }
+      const data = await response.json();
+      setConversationThread(data);
+    } catch (error) {
+      console.error(error);
+      // TODO - set error state, for UI?
+    }
+  }
 
   async function newConversation() {
     alert("newconversation");
@@ -108,80 +70,40 @@ function Conversations({ user, setUser, setScreen }) {
   return (
     <>
       <div className="fade-in">
-        <div>"This is the Conversations component"</div>
-        <div>{user.displayName}</div>
-        <p>user status : {user.displayName}</p>
-
-        <div> userId - {user.id}</div>
+        <div>
+          {user.displayName} {user.id}
+        </div>
 
         <div className="conversationLayout">
           <div className="sidebar">
             <div className="sidebarTitle">Chats</div>
+
             <div>
               <button onClick={() => setScreen("newConversation")}>
                 Start a new conversation
               </button>{" "}
             </div>
 
-            <ConversationSummaryList />
-            {/* 
-            <div>
-              {conversationSummaries?.map((conversation) => (
-                <div
-                  key={conversation.id}
-                  className="conversationSummary"
-                  onClick={() => getConversationThread(conversation.id)}
-                >
-                  <strong className="conversationSummaryTitle">
-                    {conversation.id ?? "Untitled"}
-                  </strong>
-                  <p className="conversationSummaryPreview">
-                    {conversation.messages[0]?.messageText ?? "No messages yet"}
-                  </p>
-                </div>
-              ))}
-            </div> */}
+            <ConversationSummaryList
+              getConversationThread={getConversationThread}
+            />
           </div>
 
           <div className="main">
-            <div className="messagePanel">
-              {conversationThread?.messages?.map((message) => {
-                const isUser = message.author?.id === user.id;
-
-                return (
-                  <div
-                    key={message.id}
-                    className={`message ${isUser ? "userMessage" : "otherPartyMessage"}`}
-                  >
-                    {!isUser && (
-                      <strong>
-                        {message.author?.displayName ?? "Deleted user"}
-                      </strong>
-                    )}
-                    <p>{formatTimeStamp(message.createdAt)}</p>
-
-                    <p>{message.messageText}</p>
-                  </div>
-                );
-              })}
-            </div>
-
+            <ConversationThread
+              conversationThread={conversationThread}
+              user={user}
+            />
+            <div className="messagePanel"></div>
+            // Displays 'no conversation selected' if the conversation thread is
+            empty
             {typeof conversationThread === "string" && (
               <div>{conversationThread} </div>
             )}
-
+            <SendMessageForm sendMessage={sendMessage} />
             {typeof conversationThread === "object" &&
               conversationThread !== null && (
-                <form onSubmit={sendMessage} className="newMessageInput">
-                  <textarea
-                    id="messageText"
-                    name="messageText"
-                    type="text"
-                    className="newMessageInputBox"
-                    placeholder="Message"
-                  ></textarea>
-                  <button>Send</button>
-                </form>
+                <SendMessageForm sendMessage={sendMessage} />
               )}
           </div>
         </div>
