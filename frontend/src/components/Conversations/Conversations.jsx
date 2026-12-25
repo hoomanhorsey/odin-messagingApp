@@ -11,7 +11,7 @@ function Conversations({ user, setUser, setScreen }) {
     "No conversation selected",
   );
 
-  const sendMessage = async (event) => {
+  async function sendMessage(event) {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(event.currentTarget);
@@ -38,7 +38,7 @@ function Conversations({ user, setUser, setScreen }) {
     } catch (error) {
       console.error("Send message failed", error);
     }
-  };
+  }
 
   async function getConversationThread(conversationId) {
     try {
@@ -81,7 +81,7 @@ function Conversations({ user, setUser, setScreen }) {
             <div>
               <button onClick={() => setScreen("newConversation")}>
                 Start a new conversation
-              </button>{" "}
+              </button>
             </div>
 
             <ConversationSummaryList
@@ -95,12 +95,9 @@ function Conversations({ user, setUser, setScreen }) {
               user={user}
             />
             <div className="messagePanel"></div>
-            // Displays 'no conversation selected' if the conversation thread is
-            empty
             {typeof conversationThread === "string" && (
               <div>{conversationThread} </div>
             )}
-            <SendMessageForm sendMessage={sendMessage} />
             {typeof conversationThread === "object" &&
               conversationThread !== null && (
                 <SendMessageForm sendMessage={sendMessage} />
