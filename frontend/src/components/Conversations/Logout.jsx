@@ -1,4 +1,4 @@
-function Logout({ setAuthStatus, setAuthView, setUser, setScreen }) {
+function Logout({ setUser, setScreen }) {
   const submitLogout = async () => {
     try {
       const response = await fetch("http://localhost:3000/api/auth/logout", {

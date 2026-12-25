@@ -57,7 +57,8 @@ function App() {
   if (user === null) {
     return screen === "signup" ? (
       <>
-        <p>screen not longin loginstatus: {screen}</p>
+        <p>screen status: {screen}</p>
+        <p>TODO - need to put in a back button....</p>
         <Signup setScreen={setScreen} />
       </>
     ) : (
@@ -86,13 +87,6 @@ function App() {
       </>
     );
   }
-
-  // return (
-  //   <>
-  //     <p>Auth status: {authStatus}</p>
-  //     <Signup setAuthView={setAuthView} setScreen={setScreen} />
-  //   </>
-  // );
 }
 
 export default App;

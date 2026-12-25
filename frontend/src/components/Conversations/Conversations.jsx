@@ -1,6 +1,8 @@
 //Conversations.jsx;
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+
+import ConversationSummaryList from "./ConversationSummaryList.jsx";
 
 function formatTimeStamp(isoString) {
   return new Date(isoString).toLocaleString(undefined, {
@@ -13,7 +15,7 @@ function formatTimeStamp(isoString) {
 }
 
 function Conversations({ user, setUser, setScreen }) {
-  const [conversationSummaries, setConversationSummaries] = useState(null);
+  // const [conversationSummaries, setConversationSummaries] = useState(null);
   const [conversationThread, setConversationThread] = useState(
     "No conversation selected",
   );
@@ -47,55 +49,55 @@ function Conversations({ user, setUser, setScreen }) {
     }
   };
 
-  useEffect(() => {
-    async function getConversationSummaries() {
-      try {
-        const response = await fetch(
-          "http://localhost:3000/api/conversations/summaries",
-          { credentials: "include" },
-        );
+  // useEffect(() => {
+  //   async function getConversationSummaries() {
+  //     try {
+  //       const response = await fetch(
+  //         "http://localhost:3000/api/conversations/summaries",
+  //         { credentials: "include" },
+  //       );
 
-        if (response.status === 401) {
-          //TODO: redirect to login
-          return;
-        }
-        if (!response.ok) {
-          throw new Error(`Failed to load conversations: ${response.status}`);
-        }
-        const data = await response.json();
+  //       if (response.status === 401) {
+  //         //TODO: redirect to login
+  //         return;
+  //       }
+  //       if (!response.ok) {
+  //         throw new Error(`Failed to load conversations: ${response.status}`);
+  //       }
+  //       const data = await response.json();
 
-        setConversationSummaries(data);
-        // manipulate data / store data in state
-      } catch (error) {
-        console.error(error);
-        // TODO - set error state, for UI?
-      }
-    }
-    getConversationSummaries();
-  }, []);
+  //       setConversationSummaries(data);
+  //       // manipulate data / store data in state
+  //     } catch (error) {
+  //       console.error(error);
+  //       // TODO - set error state, for UI?
+  //     }
+  //   }
+  //   getConversationSummaries();
+  // }, []);
 
-  async function getConversationThread(conversationId) {
-    try {
-      const response = await fetch(
-        `http://localhost:3000/api/conversations/${conversationId}/messages`,
-        { credentials: "include" },
-      );
-      if (response.status === 401) {
-        //TODO: redirect to login
-        return;
-      }
-      if (!response.ok) {
-        throw new Error(`Failed to load conversations: ${response.status}`);
-      }
+  // async function getConversationThread(conversationId) {
+  //   try {
+  //     const response = await fetch(
+  //       `http://localhost:3000/api/conversations/${conversationId}/messages`,
+  //       { credentials: "include" },
+  //     );
+  //     if (response.status === 401) {
+  //       //TODO: redirect to login
+  //       return;
+  //     }
+  //     if (!response.ok) {
+  //       throw new Error(`Failed to load conversations: ${response.status}`);
+  //     }
 
-      const data = await response.json();
+  //     const data = await response.json();
 
-      setConversationThread(data);
-    } catch (error) {
-      console.error(error);
-      // TODO - set error state, for UI?
-    }
-  }
+  //     setConversationThread(data);
+  //   } catch (error) {
+  //     console.error(error);
+  //     // TODO - set error state, for UI?
+  //   }
+  // }
 
   async function newConversation() {
     alert("newconversation");
@@ -120,6 +122,9 @@ function Conversations({ user, setUser, setScreen }) {
                 Start a new conversation
               </button>{" "}
             </div>
+
+            <ConversationSummaryList />
+            {/* 
             <div>
               {conversationSummaries?.map((conversation) => (
                 <div
@@ -135,7 +140,7 @@ function Conversations({ user, setUser, setScreen }) {
                   </p>
                 </div>
               ))}
-            </div>
+            </div> */}
           </div>
 
           <div className="main">
