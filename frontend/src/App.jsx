@@ -67,19 +67,12 @@ function App() {
     );
   }
 
-  if (user !== null) {
-    return screen === "conversations" ? (
-      <>
-        <p>Screen state: {screen}</p>
-
-        <Logout setUser={setUser} setScreen={setScreen} />
-        <Conversations user={user} setUser={setUser} setScreen={setScreen} />
-      </>
-    ) : (
-      <>
-        <Profile />
-      </>
-    );
+  if (user === null) {
+    if (screen === "signup") {
+      return;
+      <Signup setScreen={setScreen} />;
+    }
+    return <Login setUser={setUser} setScreen={setScreen} />;
   }
 }
 
