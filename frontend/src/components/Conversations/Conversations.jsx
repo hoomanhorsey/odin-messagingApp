@@ -4,10 +4,15 @@ import { useState } from "react";
 
 import ConversationSummaryList from "./ConversationSummaryList.jsx";
 import ConversationThread from "./ConversationThread.jsx";
+import NewConversation from "./NewConversation";
 import SendMessageForm from "./SendMessageForm.jsx";
+
+// import Profile from "./Profile.jsx";
 
 function Conversations({ user, setScreen }) {
   const [conversationThread, setConversationThread] = useState(null);
+  const [sideBarView, setSideBarView] = useState("summaries");
+  // 'summaries' | 'newConversation' | 'profile'
 
   async function sendMessage(event) {
     event.preventDefault();
@@ -61,9 +66,21 @@ function Conversations({ user, setScreen }) {
   async function newConversation() {
     alert("newconversation");
     try {
-      setScreen("newConversation");
+      setSideBarView("newConversation");
       //TODO
     } catch (error) {}
+  }
+
+  let sidebarContent;
+
+  if (sideBarView === "newConversation") {
+    sidebarContent = <NewConversation />;
+  } else if (sideBarView === "profile") {
+    sidebarContent = <Profile user={user} />;
+  } else {
+    sidebarContent = (
+      <ConversationSummaryList getConversationThread={getConversationThread} />
+    );
   }
 
   return (
@@ -75,16 +92,17 @@ function Conversations({ user, setScreen }) {
       <div className="conversationLayout">
         <aside className="sidebar">
           <div className="sidebarTitle">Chats</div>
-
+          SideBarView = {sideBarView}
           <div>
-            <button onClick={() => setScreen("newConversation")}>
+            <button onClick={() => setSideBarView("newConversation")}>
               Start a new conversation
             </button>
           </div>
-
-          <ConversationSummaryList
+          {/* <ConversationSummaryList
             getConversationThread={getConversationThread}
           />
+          <NewConversation /> */}
+          {sidebarContent}
         </aside>
 
         <main className="main">

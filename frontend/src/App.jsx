@@ -5,22 +5,12 @@ import "./App.css";
 import Signup from "./components/Signup.jsx";
 import Login from "./components/Login.jsx";
 import Logout from "./components/Conversations/Logout.jsx";
-import Profile from "./components/Profile.jsx";
 import Conversations from "./components/Conversations/Conversations.jsx";
 
 function App() {
   const [user, setUser] = useState(null);
   const [screen, setScreen] = useState("checking");
-  // 'checking' |  'login' | 'signup' | 'conversations" | 'newConversation' |  "profile" (only used when logged in)
-
-  // "login" | "signup" (only used when loggedOut) | loggedout
-
-  // const [authStatus, setAuthStatus] = useState("loggedOut");
-  // "checking" | "loggedIn" | "loggedOut" | "error"
-  // const [authView, setAuthView] = useState("login");
-  // "login" | "signup" (only used when loggedOut)
-  // const [appView, setAppView] = useState("conversations");
-  // 'conversations" | 'newConversation' |  "profile" (only used when logged in)
+  // 'checking' |  'login' | 'signup' | 'conversations" |
 
   useEffect(() => {
     async function checkSession() {
@@ -53,27 +43,17 @@ function App() {
   if (screen === "error") return <p>Could not connect to the server.</p>;
 
   if (user === null) {
-    return screen === "signup" ? (
-      <>
-        <p>screen status: {screen}</p>
-        <p>TODO - need to put in a back button....</p>
-        <Signup setScreen={setScreen} />
-      </>
-    ) : (
-      <>
-        <p>screen it is loginstatus: {screen}</p>
-        <Login setUser={setUser} setScreen={setScreen} />
-      </>
-    );
-  }
-
-  if (user === null) {
     if (screen === "signup") {
-      return;
-      <Signup setScreen={setScreen} />;
+      return <Signup setScreen={setScreen} />;
     }
     return <Login setUser={setUser} setScreen={setScreen} />;
   }
+  return (
+    <>
+      <Logout setUser={setUser} setScreen={setScreen} />
+      <Conversations user={user} setScreen={setScreen} />
+    </>
+  );
 }
 
 export default App;
