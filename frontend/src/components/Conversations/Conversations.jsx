@@ -6,17 +6,14 @@ import ConversationSummaryList from "./ConversationSummaryList.jsx";
 import ConversationThread from "./ConversationThread.jsx";
 import SendMessageForm from "./SendMessageForm.jsx";
 
-function Conversations({ user, setUser, setScreen }) {
-  const [conversationThread, setConversationThread] = useState(
-    "No conversation selected",
-  );
+function Conversations({ user, setScreen }) {
+  const [conversationThread, setConversationThread] = useState(null);
 
   async function sendMessage(event) {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(event.currentTarget);
     const messageText = formData.get("messageText");
-    alert(messageText);
 
     try {
       const response = await fetch(
@@ -64,48 +61,47 @@ function Conversations({ user, setUser, setScreen }) {
   async function newConversation() {
     alert("newconversation");
     try {
+      setScreen("newConversation");
+      //TODO
     } catch (error) {}
   }
 
   return (
-    <>
-      <div className="fade-in">
-        <div>
-          {user.displayName} {user.id}
-        </div>
+    <div className="fade-in">
+      <p>
+        {user.displayName} {user.id}
+      </p>
 
-        <div className="conversationLayout">
-          <div className="sidebar">
-            <div className="sidebarTitle">Chats</div>
+      <div className="conversationLayout">
+        <aside className="sidebar">
+          <div className="sidebarTitle">Chats</div>
 
-            <div>
-              <button onClick={() => setScreen("newConversation")}>
-                Start a new conversation
-              </button>
-            </div>
-
-            <ConversationSummaryList
-              getConversationThread={getConversationThread}
-            />
+          <div>
+            <button onClick={() => setScreen("newConversation")}>
+              Start a new conversation
+            </button>
           </div>
 
-          <div className="main">
-            <ConversationThread
-              conversationThread={conversationThread}
-              user={user}
-            />
-            <div className="messagePanel"></div>
-            {typeof conversationThread === "string" && (
-              <div>{conversationThread} </div>
-            )}
-            {typeof conversationThread === "object" &&
-              conversationThread !== null && (
-                <SendMessageForm sendMessage={sendMessage} />
-              )}
-          </div>
-        </div>
+          <ConversationSummaryList
+            getConversationThread={getConversationThread}
+          />
+        </aside>
+
+        <main className="main">
+          {conversationThread ? (
+            <>
+              <ConversationThread
+                conversationThread={conversationThread}
+                user={user}
+              />
+              <SendMessageForm sendMessage={sendMessage} />
+            </>
+          ) : (
+            <p>Select a conversation to view messages</p>
+          )}
+        </main>
       </div>
-    </>
+    </div>
   );
 }
 

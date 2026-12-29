@@ -11,8 +11,7 @@ import Conversations from "./components/Conversations/Conversations.jsx";
 function App() {
   const [user, setUser] = useState(null);
   const [screen, setScreen] = useState("checking");
-  // 'checking'
-  //  'login' | 'signup' | 'conversations" | 'newConversation' |  "profile" (only used when logged in)
+  // 'checking' |  'login' | 'signup' | 'conversations" | 'newConversation' |  "profile" (only used when logged in)
 
   // "login" | "signup" (only used when loggedOut) | loggedout
 
@@ -39,7 +38,6 @@ function App() {
           throw new Error(`Session check failed: ${response.status}`);
         }
         const data = await response.json();
-        console.table(data.user);
         setUser(data.user);
         setScreen("conversations");
       } catch (error) {
@@ -79,10 +77,6 @@ function App() {
       </>
     ) : (
       <>
-        <p>App view status: {appView}</p>
-
-        <p>Auth status: {authStatus}</p>
-
         <Profile />
       </>
     );
